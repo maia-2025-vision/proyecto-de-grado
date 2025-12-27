@@ -1,0 +1,6 @@
+outs:
+- md5: 4b0a93d4e6d9af4510f978c709988127.dir
+  size: 14956008
+  nfiles: 11
+  hash: md5
+  path: test_results_v2

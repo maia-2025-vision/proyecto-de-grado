@@ -50,10 +50,10 @@ herdnet = [
     "opencv-python>=4.12.0.88",
     "pillow",
     "scikit-learn>=1.7.2",
-    "torchvision",
+    "torchvision~=0.22.0",
     "wandb>=0.22.2",
     "torchmetrics",
-    "torch~=2.9.0",
+    "torch~=2.7.0",
     "wandb",
 ]
 
@@ -72,18 +72,18 @@ dashboard-deps = [
     "streamlit>=1.49.1",
 ]
 
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
-
+#[[tool.uv.index]]
+#name = "pytorch-cpu"
+#url = "https://download.pytorch.org/whl/cpu"
+#explicit = true
+#
 [tool.uv.sources]
-torch = [
-  { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
-]
-torchvision = [
-  { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
-]
+#torch = [
+#  { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+#]
+#torchvision = [
+#  { index = "pytorch-cpu", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+#]
 animaloc = { git = "https://github.com/Alexandre-Delplanque/HerdNet", tag = "v0.2.1" }
 
 [tool.setuptools.packages.find]
@@ -221,7 +221,7 @@ cmd="python test/e2e/endpoints.py"
 [tool.poe.tasks.dockerize-api]
 help="Package the API in as a docker image"
 # shell="docker build --progress=plain -t cowd-api -f api/Dockerfile  ."
-shell="""docker build -f ./api/Dockerfile -t herd-api ."""
+shell="""docker build --progress=plain -f ./api/Dockerfile -t herd-api ."""
 
 [tool.poe.tasks.docker-run-api-hnet-prof]
 help="""Run API with Herdnet predictor on docker,\
